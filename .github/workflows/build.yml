@@ -1,0 +1,23 @@
+name: Build IOIII Wolf Amp VST3
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-cmake@v3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+      - name: Configure
+        run: cmake -S . -B build -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target IOIII_WolfAmp_VST3
+      - name: Upload plugin
+        uses: actions/upload-artifact@v4
+        with:
+          name: IOIII-Wolf-Amp-VST3-Windows
+          path: build/IOIII_WolfAmp_artefacts/Release/VST3/
