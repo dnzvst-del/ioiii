@@ -19,6 +19,8 @@ juce_add_plugin(IOIII_WolfAmp
     COPY_PLUGIN_AFTER_BUILD TRUE
 )
 
+juce_generate_juce_header(IOIII_WolfAmp)
+
 target_sources(IOIII_WolfAmp PRIVATE
     Source/PluginProcessor.cpp
     Source/PluginProcessor.h
